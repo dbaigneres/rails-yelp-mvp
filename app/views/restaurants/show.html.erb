@@ -1,0 +1,15 @@
+<h1><%= @restaurant.name %></h1>
+<p><%= @restaurant.address %></p>
+<p><%= @restaurant.phone_number %></p>
+<p>Category: <%= @restaurant.category %></p>
+
+<hr>
+<h2>Reviews</h2>
+<% @restaurant.reviews.each do |review| %>
+  <div class="mb-2">
+    <strong><%= review.rating %> / 5</strong>
+    <p><%= review.content %></p>
+  </div>
+<% end %>
+
+<%= link_to "Add a review", new_restaurant_review_path(@restaurant), class: "btn btn-secondary mt-3" %>

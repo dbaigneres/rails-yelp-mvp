@@ -1,0 +1,11 @@
+<h1>Restaurants</h1>
+
+<%= link_to "New restaurant", new_restaurant_path, class: "btn btn-primary mb-3" %>
+
+<% @restaurants.each do |restaurant| %>
+  <div class="card mb-2 p-3">
+    <h3><%= link_to restaurant.name, restaurant_path(restaurant) %></h3>
+    <p><%= restaurant.address %></p>
+    <p>Category: <%= restaurant.category %></p>
+  </div>
+<% end %>
